@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Cookbook Name Here</title>
+<link href="https://fonts.googleapis.com/css2?family=Yomogi&family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Shrikhand&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --matcha: #4a7c59;
+    --yuzu: #f7c948;
+    --sakura: #f4a0b0;
+    --ink: #1a1a2e;
+    --miso: #e8d5b0;
+    --white: #fffdf7;
+    --tofu: #f9f5ee;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    background: var(--white);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--ink);
+    padding: 1.2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-logo {
+    font-family: 'Shrikhand', cursive;
+    color: var(--yuzu);
+    font-size: 1.6rem;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--yuzu); }
+
+  /* HERO */
+  .hero {
+    background: var(--ink);
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: var(--matcha);
+    opacity: 0.12;
+    top: -150px; left: -150px;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: var(--sakura);
+    opacity: 0.12;
+    bottom: -100px; right: -100px;
+  }
+  .hero-tag {
+    background: var(--sakura);
+    color: var(--ink);
+    font-size: 0.85rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 0.4rem 1.2rem;
+    border-radius: 999px;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+  }
+  .hero h1 {
+    font-family: 'Shrikhand', cursive;
+    font-size: clamp(3rem, 8vw, 7rem);
+    color: var(--yuzu);
+    line-height: 1.05;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-sub {
+    font-family: 'Yomogi', cursive;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    color: var(--miso);
+    margin-bottom: 1rem;
+  }
+  .hero-desc {
+    color: #aaa;
+    max-width: 500px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    position: relative;
+    z-index: 1;
+  }
+  .btn {
+    display: inline-block;
+    background: var(--yuzu);
+    color: var(--ink);
+    padding: 0.9rem 2.5rem;
+    border-radius: 999px;
+    font-weight: 900;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    z-index: 1;
+  }
+  .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(247,201,72,0.4); }
+
+  /* ABOUT */
+  .about {
+    background: var(--miso);
+    padding: 5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .section-label {
+    font-size: 0.8rem;
+    font-weight: 900;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--matcha);
+    margin-bottom: 1rem;
+  }
+  .about h2 {
+    font-family: 'Shrikhand', cursive;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .about p {
+    max-width: 650px;
+    line-height: 1.8;
+    color: #444;
+    font-size: 1.05rem;
+  }
+  .about-badges {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 2.5rem;
+  }
+  .badge {
+    background: var(--white);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    padding: 0.5rem 1.4rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  /* CATEGORIES */
+  .categories {
+    padding: 5rem 2rem;
+    background: var(--white);
+    text-align: center;
+  }
+  .categories h2 {
+    font-family: 'Shrikhand', cursive;
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin-bottom: 0.5rem;
+  }
+  .subtitle { color: #777; margin-bottom: 3rem; }
+  .category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .category-card {
+    background: var(--ink);
+    border-radius: 20px;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s;
+    text-decoration: none;
+  }
+  .category-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.15); }
+  .category-card:nth-child(1) { background: var(--matcha); }
+  .category-card:nth-child(2) { background: var(--sakura); }
+  .category-card:nth-child(3) { background: var(--yuzu); }
+  .category-card:nth-child(4) { background: #9b59b6; }
+  .category-icon { font-size: 2.8rem; margin-bottom: 1rem; display: block; }
+  .category-card h3 {
+    font-family: 'Shrikhand', cursive;
+    font-size: 1.3rem;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+  }
+  .category-card:nth-child(3) h3 { color: var(--ink); }
+  .category-card p { font-size: 0.85rem; color: rgba(255,255,255,0.85); }
+  .category-card:nth-child(3) p { color: rgba(0,0,0,0.6); }
+
+  /* RECIPE CARDS */
+  .recipes {
+    padding: 5rem 2rem;
+    background: var(--tofu);
+    text-align: center;
+  }
+  .recipes h2 {
+    font-family: 'Shrikhand', cursive;
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin-bottom: 0.5rem;
+  }
+  .recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .recipe-card {
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    text-align: left;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    transition: transform 0.25s;
+  }
+  .recipe-card:hover { transform: translateY(-5px); }
+  .recipe-img-placeholder {
+    width: 100%;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.7);
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+  }
+  .recipe-card:nth-child(1) .recipe-img-placeholder { background: var(--matcha); }
+  .recipe-card:nth-child(2) .recipe-img-placeholder { background: var(--sakura); }
+  .recipe-card:nth-child(3) .recipe-img-placeholder { background: #e67e22; }
+  .recipe-body { padding: 1.5rem; }
+  .recipe-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+  .recipe-tag {
+    background: var(--miso);
+    border-radius: 999px;
+    padding: 0.2rem 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .recipe-card h3 {
+    font-family: 'Shrikhand', cursive;
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    color: var(--ink);
+  }
+  .recipe-card p { font-size: 0.9rem; color: #666; line-height: 1.6; margin-bottom: 1rem; }
+  .recipe-meta { display: flex; gap: 1rem; font-size: 0.8rem; color: #999; font-weight: 700; }
+
+  /* FULL RECIPE PAGE */
+  .recipe-page { max-width: 800px; margin: 4rem auto; padding: 0 2rem; }
+  .recipe-page-header { text-align: center; margin-bottom: 3rem; }
+  .recipe-page-header h1 {
+    font-family: 'Shrikhand', cursive;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+  .recipe-page-header p { color: #666; font-size: 1.1rem; line-height: 1.7; max-width: 600px; margin: 0 auto; }
+  .recipe-page-img {
+    width: 100%;
+    height: 350px;
+    background: var(--matcha);
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.6);
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    margin-bottom: 3rem;
+  }
+  .recipe-info-bar {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 3rem;
+  }
+  .info-chip { background: var(--miso); border-radius: 12px; padding: 0.8rem 1.5rem; text-align: center; }
+  .info-chip span { display: block; font-size: 0.75rem; color: #888; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.2rem; }
+  .info-chip strong { font-size: 1.1rem; color: var(--ink); }
+  .recipe-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+  .ingredients-box h2, .instructions-box h2 {
+    font-family: 'Shrikhand', cursive;
+    font-size: 1.8rem;
+    color: var(--ink);
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 3px solid var(--yuzu);
+  }
+  .ingredients-box ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+  .ingredients-box li {
+    padding: 0.6rem 0.8rem;
+    background: var(--tofu);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .ingredients-box li::before { content: '●'; color: var(--matcha); font-size: 0.6rem; flex-shrink: 0; }
+  .instructions-box ol { list-style: none; display: flex; flex-direction: column; gap: 1.2rem; }
+  .instructions-box li { display: flex; gap: 1rem; align-items: flex-start; font-size: 0.95rem; line-height: 1.7; color: #444; }
+  .step-num {
+    background: var(--ink);
+    color: var(--yuzu);
+    font-family: 'Shrikhand', cursive;
+    font-size: 1rem;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .skin-tip {
+    background: linear-gradient(135deg, var(--matcha), #2d6a4f);
+    border-radius: 20px;
+    padding: 2rem 2.5rem;
+    color: white;
+    margin-bottom: 3rem;
+  }
+  .skin-tip h3 { font-family: 'Shrikhand', cursive; font-size: 1.4rem; margin-bottom: 0.8rem; }
+  .skin-tip p { line-height: 1.7; opacity: 0.9; }
+
+  /* TIPS */
+  .tips { background: var(--ink); padding: 5rem 2rem; text-align: center; }
+  .tips h2 { font-family: 'Shrikhand', cursive; font-size: clamp(2rem, 5vw, 3rem); color: var(--yuzu); margin-bottom: 0.5rem; }
+  .tips .subtitle { color: #aaa; margin-bottom: 3rem; }
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; max-width: 1000px; margin: 0 auto; }
+  .tip-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: left;
+  }
+  .tip-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+  .tip-card h3 { font-family: 'Shrikhand', cursive; color: var(--white); font-size: 1.2rem; margin-bottom: 0.6rem; }
+  .tip-card p { color: #aaa; font-size: 0.9rem; line-height: 1.7; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 3rem 2rem;
+    text-align: center;
+    color: #666;
+  }
+  footer .footer-logo { font-family: 'Shrikhand', cursive; font-size: 2rem; color: var(--yuzu); margin-bottom: 1rem; }
+  footer p { font-size: 0.9rem; line-height: 1.8; }
+  footer a { color: var(--sakura); text-decoration: none; }
+
+  @media (max-width: 700px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1rem; }
+    .recipe-two-col { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+  NAVIGATION BAR
+  → Change "Your Cookbook" to your site name
+  → Edit the menu links to match your pages
+══════════════════════════════════════ -->
+<nav>
+  <div class="nav-logo">Your Cookbook 🍵</div>
+  <ul class="nav-links">
+    <a href="#">Home</a>
+    <a href="#">Recipes</a>
+    <a href="#">Skin Tips</a>
+    <a href="#">About</a>
+  </ul>
+</nav>
+
+
+<!-- ══════════════════════════════════════
+  HERO SECTION (top of homepage)
+  → Change the title, tagline, and description
+  → Change button text and link
+══════════════════════════════════════ -->
+<section class="hero">
+  <span class="hero-tag">✨ Your Tagline — e.g. "Tokyo • Eco • Glow"</span>
+  <h1>Your Cookbook Title</h1>
+  <p class="hero-sub">A one-line description in a handwritten style font</p>
+  <p class="hero-desc">Write 2–3 sentences here about your cookbook. What makes it special? Who is it for? What will people learn?</p>
+  <a href="#" class="btn">Browse Recipes →</a>
+</section>
+
+
+<!-- ══════════════════════════════════════
+  ABOUT SECTION
+  → Write a short intro about yourself or the cookbook
+  → Edit the badges to highlight your key themes
+══════════════════════════════════════ -->
+<section class="about">
+  <p class="section-label">About This Cookbook</p>
+  <h2>Your Section Title Here</h2>
+  <p>Write a paragraph or two introducing yourself and your cookbook. Why did you make it? What ingredients or philosophy are you focused on? You can talk about eco-friendly Tokyo ingredients, skin health, or whatever matters most to you.</p>
+
+  <div class="about-badges">
+    <span class="badge">🌿 Eco-Friendly</span>
+    <span class="badge">🇯🇵 Tokyo Inspired</span>
+    <span class="badge">✨ Clear Skin</span>
+    <span class="badge">🌱 Add Your Own Badge</span>
+    <!-- Add or remove badge spans freely -->
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+  RECIPE CATEGORIES
+  → Edit category name, emoji, and description
+  → Add or remove cards by duplicating a .category-card block
+  → Note: colors cycle automatically for first 4 cards
+══════════════════════════════════════ -->
+<section class="categories">
+  <p class="section-label">Browse By Category</p>
+  <h2>What Are You Craving?</h2>
+  <p class="subtitle">Edit these categories to match your recipe types</p>
+
+  <div class="category-grid">
+    <a href="#" class="category-card">
+      <span class="category-icon">🍵</span>
+      <h3>Category One</h3>
+      <p>Short description — e.g. "Teas & Tonics"</p>
+    </a>
+    <a href="#" class="category-card">
+      <span class="category-icon">🌸</span>
+      <h3>Category Two</h3>
+      <p>Short description — e.g. "Light Breakfasts"</p>
+    </a>
+    <a href="#" class="category-card">
+      <span class="category-icon">🥗</span>
+      <h3>Category Three</h3>
+      <p>Short description — e.g. "Skin Bowls"</p>
+    </a>
+    <a href="#" class="category-card">
+      <span class="category-icon">🍜</span>
+      <h3>Category Four</h3>
+      <p>Short description — e.g. "Warming Soups"</p>
+    </a>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+  RECIPE CARD GRID
+  → Duplicate the entire <!-- RECIPE CARD --> block for each new recipe
+  → Replace the placeholder div with an <img> tag when you have photos
+  → Fill in the name, description, tags, time & servings
+══════════════════════════════════════ -->
+<section class="recipes">
+  <p class="section-label">Featured Recipes</p>
+  <h2>Fresh From the Kitchen</h2>
+  <p class="subtitle">Replace these cards with your own recipes</p>
+
+  <div class="recipe-grid">
+
+    <!-- RECIPE CARD — copy this whole block to add more -->
+    <div class="recipe-card">
+      <div class="recipe-img-placeholder">
+        <!-- SWAP THIS OUT: replace the div above with the line below and add your image file -->
+        <!-- <img src="your-photo.jpg" alt="Recipe Name" style="width:100%;height:200px;object-fit:cover;"> -->
+        📷 Add Your Photo Here
+      </div>
+      <div class="recipe-body">
+        <div class="recipe-tags">
+          <span class="recipe-tag">Tag One</span>
+          <span class="recipe-tag">Tag Two</span>
+        </div>
+        <h3>Recipe Name Here</h3>
+        <p>Write 1–2 sentences describing this recipe. What does it taste like? What makes it special for skin?</p>
+        <div class="recipe-meta">
+          <span>⏱ 00 mins</span>
+          <span>🍽 0 servings</span>
+        </div>
+      </div>
+    </div>
+    <!-- END RECIPE CARD -->
+
+    <!-- RECIPE CARD -->
+    <div class="recipe-card">
+      <div class="recipe-img-placeholder">📷 Add Your Photo Here</div>
+      <div class="recipe-body">
+        <div class="recipe-tags">
+          <span class="recipe-tag">Tag One</span>
+          <span class="recipe-tag">Tag Two</span>
+        </div>
+        <h3>Recipe Name Here</h3>
+        <p>Write 1–2 sentences describing this recipe.</p>
+        <div class="recipe-meta">
+          <span>⏱ 00 mins</span>
+          <span>🍽 0 servings</span>
+        </div>
+      </div>
+    </div>
+    <!-- END RECIPE CARD -->
+
+    <!-- RECIPE CARD -->
+    <div class="recipe-card">
+      <div class="recipe-img-placeholder">📷 Add Your Photo Here</div>
+      <div class="recipe-body">
+        <div class="recipe-tags">
+          <span class="recipe-tag">Tag One</span>
+          <span class="recipe-tag">Tag Two</span>
+        </div>
+        <h3>Recipe Name Here</h3>
+        <p>Write 1–2 sentences describing this recipe.</p>
+        <div class="recipe-meta">
+          <span>⏱ 00 mins</span>
+          <span>🍽 0 servings</span>
+        </div>
+      </div>
+    </div>
+    <!-- END RECIPE CARD -->
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+  FULL RECIPE PAGE TEMPLATE
+  → Copy everything inside this <section> into a NEW page for each recipe
+  → Fill in the title, description, photo, times, ingredients & steps
+  → The green "Skin Glow Tip" box is optional — delete if not needed
+══════════════════════════════════════ -->
+<section style="background: var(--white); padding: 4rem 0;">
+  <div class="recipe-page">
+
+    <div class="recipe-page-header">
+      <div class="recipe-tags" style="justify-content:center; margin-bottom:1rem;">
+        <span class="recipe-tag">Category</span>
+        <span class="recipe-tag">Skin Benefit</span>
+      </div>
+      <h1>Full Recipe Title Here</h1>
+      <p>Write a 2–3 sentence intro to this recipe. Tell a story — where did you discover it? Why do you love it? What skin benefit does it have?</p>
+    </div>
+
+    <div class="recipe-page-img">
+      <!-- SWAP THIS OUT with your image: -->
+      <!-- <img src="your-photo.jpg" alt="..." style="width:100%;height:100%;object-fit:cover;border-radius:24px;"> -->
+      📷 Add Your Recipe Photo Here
+    </div>
+
+    <div class="recipe-info-bar">
+      <div class="info-chip"><span>Prep Time</span><strong>00 min</strong></div>
+      <div class="info-chip"><span>Cook Time</span><strong>00 min</strong></div>
+      <div class="info-chip"><span>Total Time</span><strong>00 min</strong></div>
+      <div class="info-chip"><span>Servings</span><strong>0</strong></div>
+      <div class="info-chip"><span>Difficulty</span><strong>Easy</strong></div>
+    </div>
+
+    <div class="recipe-two-col">
+      <div class="ingredients-box">
+        <h2>Ingredients</h2>
+        <ul>
+          <!-- Add a new <li> for each ingredient -->
+          <li>Ingredient one — amount</li>
+          <li>Ingredient two — amount</li>
+          <li>Ingredient three — amount</li>
+          <li>Ingredient four — amount</li>
+          <li>Ingredient five — amount</li>
+          <li>Ingredient six — amount</li>
+        </ul>
+      </div>
+
+      <div class="instructions-box">
+        <h2>Instructions</h2>
+        <ol>
+          <!-- Add a new <li> block for each step -->
+          <li>
+            <span class="step-num">1</span>
+            <span>Write your first step here. Be specific so anyone can follow along easily.</span>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <span>Write your second step here.</span>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <span>Write your third step here.</span>
+          </li>
+          <li>
+            <span class="step-num">4</span>
+            <span>Write your fourth step here.</span>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- SKIN TIP BOX — explain why this recipe benefits the skin. Delete this block if not needed. -->
+    <div class="skin-tip">
+      <h3>✨ Skin Glow Tip</h3>
+      <p>Write a short note explaining how this recipe benefits the skin. Which ingredients fight inflammation, reduce acne, or boost hydration? This is a great place to share the "why" behind the recipe.</p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+  TIPS / INFO SECTION
+  → Great for skin tips, ingredient guides, eco shopping notes
+  → Edit each card's icon, title, and description
+  → Duplicate a .tip-card block to add more cards
+══════════════════════════════════════ -->
+<section class="tips">
+  <p class="section-label" style="color: var(--sakura);">Tips & Guides</p>
+  <h2>Helpful Tips</h2>
+  <p class="subtitle">Share your knowledge — skincare, ingredients, eco shopping</p>
+
+  <div class="tips-grid">
+    <div class="tip-card">
+      <span class="tip-icon">🌿</span>
+      <h3>Tip Title One</h3>
+      <p>Write a short helpful tip here. For example: "Why matcha fights acne" or "How to shop eco-friendly in Tokyo markets."</p>
+    </div>
+    <div class="tip-card">
+      <span class="tip-icon">💧</span>
+      <h3>Tip Title Two</h3>
+      <p>Write another helpful tip. Keep it short, practical, and interesting for your readers.</p>
+    </div>
+    <div class="tip-card">
+      <span class="tip-icon">🍊</span>
+      <h3>Tip Title Three</h3>
+      <p>A third tip. Duplicate this block to add as many tips as you like.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+  FOOTER
+  → Edit your name, social links, and copyright
+══════════════════════════════════════ -->
+<footer>
+  <div class="footer-logo">Your Cookbook 🍵</div>
+  <p>
+    Made with love by <a href="#">Your Name</a> ·
+    <a href="#">Instagram</a> ·
+    <a href="#">Contact</a>
+  </p>
+  <p style="margin-top:0.8rem; font-size:0.8rem;">© 2026 Your Name. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
